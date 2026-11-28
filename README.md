@@ -57,14 +57,14 @@ Notes on the defaults:
 | Price | Source |
 | --- | --- |
 | 1 GBP in Toman (reference only) | [tgju.org](https://www.tgju.org/profile/price_gbp) or [alanchand.com](https://alanchand.com/en/currencies-price/gbp), your choice |
-| 1 TRX in GBP | [CoinJar Exchange](https://www.coinjar.com/uk/buy/tron) public market-data API |
+| 1 TRX in GBP | [CoinJar](https://www.coinjar.com/uk/buy/tron) PriceHub, the same price the buy page shows (Exchange ticker as fallback) |
 | 1 TRX in Toman | [BitPin](https://bitpin.ir/coin/TRX) public market API |
 
 Rial prices are converted at 10 Rial = 1 Toman. Prices are cached for 60 seconds and the interface refreshes every minute.
 
 **Price basis**
-- **Last trade** (the default) uses the latest traded price.
-- **Order book** uses the best ask on CoinJar and the best bid on BitPin. That's what an instant market order would actually get.
+- **Market price** (the default) uses the price each site shows on its page: CoinJar's reference price and BitPin's last trade.
+- **Order book** uses CoinJar's ask and BitPin's best bid. That's what an instant market order would actually get.
 
 If a source is down, click the pencil next to its rate and type the rate yourself.
 

@@ -7,7 +7,7 @@ import respx
 from app.providers.alanchand import parse_alanchand
 from app.providers.base import ProviderError
 from app.providers.bitpin import BitpinProvider, parse_bitpin_orderbook, parse_bitpin_ticker
-from app.providers.coinjar import CoinjarProvider, parse_coinjar
+from app.providers.coinjar import CoinjarProvider, parse_exchange_ticker, parse_pricehub
 from app.providers.tgju import TgjuProvider, parse_tgju
 
 TGJU_HTML = """
@@ -33,11 +33,31 @@ def test_parsers_fail_loudly_on_layout_change(parser):
         parser("<html>redesigned</html>")
 
 
-def test_parse_coinjar():
-    quote = parse_coinjar({"last": "0.2331", "bid": "0.2267", "ask": "0.2381"})
+PRICEHUB = {
+    "rates": [
+        {"id": "AVAX-GBP", "reference": "4.908", "bid": "4.8", "ask": "5.0"},
+        {"id": "TRX-GBP", "reference": "0.228580", "bid": "0.226604", "ask": "0.239518"},
+    ]
+}
+
+
+def test_parse_pricehub_uses_reference_price_like_the_buy_page():
+    quote = parse_pricehub(PRICEHUB)
+    assert quote.last == D("0.228580")
+    assert quote.price("best", "buy") == D("0.239518")
+    # The buy page: GBP 18.64 -> 81.55 TRX
+    assert round(D("18.64") / quote.last, 2) == D("81.55")
+
+
+def test_parse_pricehub_missing_pair():
+    with pytest.raises(ProviderError):
+        parse_pricehub({"rates": [{"id": "BTC-GBP", "reference": "1"}]})
+
+
+def test_parse_exchange_ticker():
+    quote = parse_exchange_ticker({"last": "0.2331", "bid": "0.2267", "ask": "0.2381"})
     assert quote.last == D("0.2331")
     assert quote.price("best", "buy") == D("0.2381")
-    assert quote.price("last", "buy") == D("0.2331")
 
 
 def test_parse_bitpin():
@@ -65,8 +85,18 @@ async def test_bitpin_survives_missing_orderbook():
 
 
 @respx.mock
+async def test_coinjar_falls_back_to_exchange_ticker():
+    respx.get(CoinjarProvider.pricehub_url).respond(503)
+    respx.get(CoinjarProvider.exchange_url).respond(200, json={"last": "0.2331"})
+    async with httpx.AsyncClient() as client:
+        quote = await CoinjarProvider().fetch(client)
+    assert quote.last == D("0.2331")
+
+
+@respx.mock
 async def test_http_errors_become_provider_errors():
-    respx.get(CoinjarProvider.api_url).respond(503)
+    respx.get(CoinjarProvider.pricehub_url).respond(503)
+    respx.get(CoinjarProvider.exchange_url).respond(503)
     async with httpx.AsyncClient() as client:
         with pytest.raises(ProviderError):
             await CoinjarProvider().fetch(client)

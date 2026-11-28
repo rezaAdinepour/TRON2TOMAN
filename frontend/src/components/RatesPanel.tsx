@@ -68,7 +68,7 @@ export function RatesPanel(props: RatesPanelProps) {
             value={basis}
             onChange={props.onBasisChange}
             options={[
-              { value: "last", label: "Last trade", hint: "The most recent traded price" },
+              { value: "last", label: "Market price", hint: "The price each site shows on its page (CoinJar reference price, BitPin last trade)" },
               { value: "best", label: "Order book", hint: "Best ask when buying, best bid when selling — what a market order gets" },
             ]}
           />
