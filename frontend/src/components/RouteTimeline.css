@@ -1,0 +1,84 @@
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.route__empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.route__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+.route__step:last-child {
+  padding-bottom: 0;
+}
+/* the connector line between nodes */
+.route__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--tron), var(--accent));
+  opacity: 0.35;
+}
+.route__node {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  color: var(--accent-text);
+}
+.route__step:first-child .route__node {
+  color: var(--tron-text);
+}
+.route__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.route__top h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.route__index {
+  color: var(--faint);
+  font: 600 12px var(--font-mono);
+}
+.route__detail {
+  margin: 3px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.route__flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 600 13px var(--font-mono);
+}
+.route__arrow {
+  color: var(--faint);
+}
+.route__cost {
+  color: var(--warn);
+  font-weight: 500;
+  margin-left: auto;
+}

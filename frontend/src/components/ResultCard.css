@@ -1,0 +1,120 @@
+.result {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--tron) 22%, transparent), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow);
+  transition: opacity 0.2s;
+}
+.result.is-loading {
+  opacity: 0.75;
+}
+.result--empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  min-height: 120px;
+  border-color: var(--border);
+}
+.result--empty p {
+  margin: 0;
+}
+.result__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.figure__label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.figure__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.figure__value {
+  font: 800 clamp(30px, 5vw, 44px) / 1.05 var(--font-mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.figure__value small {
+  font-size: 0.45em;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.figure--trx .figure__value {
+  color: var(--tron-text);
+}
+.result__sentence {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.result__sentence strong {
+  color: var(--text);
+}
+.result__stale {
+  margin: 8px 0 0;
+  color: var(--warn);
+  font-size: 13px;
+}
+.result__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.result__stats div {
+  min-width: 0;
+}
+.result__stats dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.result__stats dd {
+  margin: 0;
+  font: 700 16px var(--font-mono);
+}
+.result__stats dd small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.result__stats .is-worse {
+  color: var(--warn);
+}
+.result__stats .is-better {
+  color: var(--success);
+}
+.result__footnote {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+@media (max-width: 620px) {
+  .result {
+    padding: 20px;
+  }
+  .result__figures {
+    grid-template-columns: 1fr;
+  }
+  .result__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
