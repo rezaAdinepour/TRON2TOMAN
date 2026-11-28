@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / build output
+node_modules/
+frontend/dist/
+
+# Local configuration
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
