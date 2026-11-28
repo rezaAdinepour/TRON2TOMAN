@@ -1,0 +1,11 @@
+[project]
+name = "tron2toman"
+version = "1.0.0"
+description = "Plan GBP -> TRX -> Toman transfers with live rates and every fee accounted for."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
